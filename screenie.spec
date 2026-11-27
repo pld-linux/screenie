@@ -1,13 +1,14 @@
 Summary:	Lightweight screen(1) frontend
 Summary(pl.UTF-8):	Lekki frontend do programu screen(1)
 Name:		screenie
-Version:	1.30.0
-Release:	2
-License:	GPL v2
+Version:	20120406
+Release:	1
+License:	GPL v1+ or Artistic
 Group:		Applications
-Source0:	http://pubwww.fhzh.ch/~mgloor/data/%{name}-%{version}.tar.gz
-# Source0-md5:	bdd72ff7655c1ec24bb019cccffce7d3
-URL:		http://pubwww.fhzh.ch/~mgloor/screenie.html
+Source0:	https://downloads.sourceforge.net/project/screenie/%{name}-%{version}.tar.gz
+# Source0-md5:	b060ec8ac39b3e69e6d47e825135aa34
+URL:		https://screenie.sourceforge.net/
+BuildRequires:	rpm-perlprov
 Requires:	screen
 BuildArch:	noarch
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
@@ -23,7 +24,9 @@ zaprojektowany do obsługi sesji upraszczający proces administrowania
 odłączonymi zadaniami poprzez interaktywne menu.
 
 %prep
-%setup -q
+%setup -q -n %{name}
+
+%{__sed} -i -e '1s,^#!.*perl,#!%{__perl},' screenie
 
 %install
 rm -rf $RPM_BUILD_ROOT
@@ -37,6 +40,6 @@ rm -rf $RPM_BUILD_ROOT
 
 %files
 %defattr(644,root,root,755)
-%doc AUTHORS ChangeLog README TODO
+%doc CHANGELOG LICENCE README
 %attr(755,root,root) %{_bindir}/*
 %{_mandir}/man1/screenie.1*
